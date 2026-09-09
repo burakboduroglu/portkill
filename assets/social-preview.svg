@@ -9,9 +9,6 @@
     <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
       <stop stop-color="#101A2E"/><stop offset="0.55" stop-color="#0C1424"/><stop offset="1" stop-color="#070C17"/>
     </linearGradient>
-    <linearGradient id="mark" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4ADE80"/><stop offset="1" stop-color="#12A594"/>
-    </linearGradient>
     <linearGradient id="glow" x1="640" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
       <stop stop-color="#2DD4BF" stop-opacity="0.16"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
     </linearGradient>
@@ -23,12 +20,14 @@
   <rect width="1280" height="640" fill="url(#bg)"/>
   <rect width="1280" height="640" fill="url(#glow)"/>
 
-  <!-- mark: a terminal prompt in a rounded tile -->
+  <!-- mark: the prompt chevron with the port's block knocked free of it -->
   <g transform="translate(88, 96)">
-    <rect width="96" height="96" rx="26" fill="url(#mark)"/>
-    <path d="M30 34 L50 48 L30 62" fill="none" stroke="#07231C" stroke-width="9"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="56" y="56" width="24" height="8" rx="4" fill="#07231C"/>
+    <rect width="96" height="96" rx="26" fill="#0D1117"/>
+    <g transform="scale(0.09375)">
+      <path d="M244 212 L552 512 L244 812" fill="none" stroke="#4ADE80" stroke-width="176"
+            stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="M714 157 L834 277 L714 397 L594 277 Z" fill="#D7F9E4"/>
+    </g>
   </g>
 
   <text x="88" y="292" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
