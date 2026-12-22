@@ -24,6 +24,8 @@ try {
 }
 
 if (remote === local) {
-  console.error(`Version ${local} is already on npm. Versions come from release-please: merge its release PR instead of publishing by hand.`);
+  console.error(
+    `Version ${local} is already on npm. Versions come from release-please: merge its release PR instead of publishing by hand.`,
+  );
   process.exit(1);
 }
