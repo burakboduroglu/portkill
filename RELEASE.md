@@ -2,34 +2,22 @@
 
 Scoped package: **`@burakboduroglu/portkill`** (unscoped `portkill` is blocked by npm as too similar to `port-kill`). The CLI binary remains **`portkill`**.
 
-Releases are cut from a tag. Pushing `vX.Y.Z` runs [`.github/workflows/release.yml`](.github/workflows/release.yml), which checks the release, publishes it to npm with provenance, creates the GitHub Release, and prints the two lines the Homebrew formula needs.
+Releases are cut by [release-please](https://github.com/googleapis/release-please). It keeps a release pull request open against `main` that bumps `package.json` and writes `CHANGELOG.md` from the Conventional Commit messages. Do not bump the version or push tags by hand.
 
-## 1. Prepare the release
+## 1. Merge the release pull request
 
-Bump the version. npm never allows the same version to be published twice, so anything that needs a new tarball — code, README, docs — needs a bump.
+Merging it creates the `vX.Y.Z` tag and the GitHub Release, with the changelog entries as its notes.
 
-```bash
-bun run release:bump-patch   # 0.4.6 → 0.4.7 (fixes, docs)
-bun run release:bump-minor   # 0.4.x → 0.5.0 (new behaviour)
-```
+## 2. Publish
 
-Move the `Unreleased` entries in [`CHANGELOG.md`](CHANGELOG.md) under a new `## [X.Y.Z] - YYYY-MM-DD` heading and update the link definitions at the bottom. The workflow refuses a tag the changelog does not cover, because those entries become the release notes.
+[`.github/workflows/release-please.yml`](.github/workflows/release-please.yml) then calls [`.github/workflows/release.yml`](.github/workflows/release.yml), which:
 
-Commit both as `chore(release): vX.Y.Z` and merge into `main`.
-
-## 2. Tag the merge commit
-
-```bash
-git tag -a vX.Y.Z -m "vX.Y.Z"
-git push origin vX.Y.Z
-```
-
-The workflow then, in order:
-
-1. Refuses the tag if it disagrees with `package.json`, if the changelog has no section for it, or if the `NPM_TOKEN` secret is missing — all of it before anything is published, because npm never releases a version number back.
+1. Stops if the tag disagrees with `package.json` or the `NPM_TOKEN` secret is missing, before anything is published, because npm never releases a version number back.
 2. Runs lint, types, formatting, the test suite and the build, then asks the built CLI for its version.
-3. Packs the tarball once and publishes that same file to npm with `--provenance`, so the registry records the commit and workflow it came from.
-4. Creates the GitHub Release with the changelog section as its notes and the tarball attached as `portkill-X.Y.Z.tgz`, which is the file the Homebrew formula downloads.
+3. Packs the tarball and publishes to npm with `--provenance`, so the registry records the commit and workflow it came from.
+4. Attaches the tarball to the GitHub Release as `portkill-X.Y.Z.tgz`, which is the file the Homebrew formula downloads.
+
+If it fails before the npm publish, fix the cause and run the `Release` workflow manually with the tag. A fix that needs a new commit needs a new release.
 
 `NPM_TOKEN` is a granular access token with **publish** permission on the package, stored under Settings → Secrets and variables → Actions. It replaces the interactive 2FA prompt; a classic automation token works too.
 
@@ -59,5 +47,7 @@ bun run lint && bun run typecheck && bun run test && bun run build
 # publish stays on the npm CLI: `bun publish` has no --provenance
 npm login
 npm publish
-gh release create vX.Y.Z --notes-file <(node scripts/changelog-section.mjs vX.Y.Z)
+npm pack
+mv burakboduroglu-portkill-X.Y.Z.tgz portkill-X.Y.Z.tgz
+gh release upload vX.Y.Z portkill-X.Y.Z.tgz
 ```
