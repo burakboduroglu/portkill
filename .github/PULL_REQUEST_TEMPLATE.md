@@ -22,8 +22,7 @@ Keep the change focused, and read CONTRIBUTING.md first.
 
 - [ ] `bun run lint`, `bun run typecheck`, `bun run format:check` and `bun run test` pass
 - [ ] Tests cover the change, or it is one that cannot be tested (say which)
-- [ ] `CHANGELOG.md` has an entry under `Unreleased`, unless nothing user-visible changed
-- [ ] Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, …)
+- [ ] Commit messages and PR title follow Conventional Commits (`feat:`, `fix:`, `docs:`, …); they become the changelog entries
 - [ ] No new dependency, or the new one is justified below
 
 ## If this touches the CLI or the GUI API
