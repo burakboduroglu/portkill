@@ -10,16 +10,16 @@ Merging it creates the `vX.Y.Z` tag and the GitHub Release, with the changelog e
 
 ## 2. Publish
 
-[`.github/workflows/release-please.yml`](.github/workflows/release-please.yml) then calls [`.github/workflows/release.yml`](.github/workflows/release.yml), which:
+The `release` job in [`.github/workflows/release-please.yml`](.github/workflows/release-please.yml) then:
 
-1. Stops if the tag disagrees with `package.json` or the `NPM_TOKEN` secret is missing, before anything is published, because npm never releases a version number back.
+1. Stops if the tag disagrees with `package.json`, before anything is published, because npm never releases a version number back.
 2. Runs lint, types, formatting, the test suite and the build, then asks the built CLI for its version.
-3. Packs the tarball and publishes to npm with `--provenance`, so the registry records the commit and workflow it came from.
+3. Packs the tarball and publishes to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers/): no token, npm trusts this workflow over OIDC and records provenance (the commit and workflow the tarball came from).
 4. Attaches the tarball to the GitHub Release as `portkill-X.Y.Z.tgz`, which is the file the Homebrew formula downloads.
 
-If it fails before the npm publish, fix the cause and run the `Release` workflow manually with the tag. A fix that needs a new commit needs a new release.
+If it fails before the npm publish, fix the cause and run the `Release Please` workflow manually with the tag; a manual run only publishes. A fix that needs a new commit needs a new release.
 
-`NPM_TOKEN` is a granular access token with **publish** permission on the package, stored under Settings → Secrets and variables → Actions. It replaces the interactive 2FA prompt; a classic automation token works too.
+The trusted publisher is set on npmjs.com under the package's Settings: GitHub Actions, user `burakboduroglu`, repository `portkill`, workflow `release-please.yml`. The publish job must stay in that file; moving it to a called workflow breaks the match.
 
 ## 3. Update the Homebrew tap
 
@@ -44,7 +44,6 @@ Only needed when the workflow itself is broken. `prepublishOnly` re-checks the v
 
 ```bash
 bun run lint && bun run typecheck && bun run test && bun run build
-# publish stays on the npm CLI: `bun publish` has no --provenance
 npm login
 npm publish
 npm pack
