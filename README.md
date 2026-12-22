@@ -225,3 +225,7 @@ Bug reports and small, focused fixes are welcome. The tool is deliberately narro
 ## License
 
 MIT — see [LICENSE](https://github.com/burakboduroglu/portkill/blob/main/LICENSE).
+
+<div align="center">
+<sub>Built by <a href="https://github.com/burakboduroglu">Burak Boduroğlu</a></sub>
+</div>
