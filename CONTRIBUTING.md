@@ -24,9 +24,9 @@ node dist/index.js --list
 | `bun run test`          | Vitest, once                                     |
 | `bun run test:watch`    | Vitest, watching                                 |
 | `bun run test:coverage` | Vitest with the coverage thresholds enforced     |
-| `bun run lint`          | eslint                                           |
+| `bun run lint`          | Biome: lint and format check                     |
 | `bun run typecheck`     | `tsc --noEmit` — the build does not type-check   |
-| `bun run format`        | Prettier, writing                                |
+| `bun run format`        | Biome, writing format and safe fixes             |
 
 CI runs lint, types, formatting and the coverage gate once, then the suite across Node 18, 20 and 22 on Linux and macOS. Anything that fails there fails locally first.
 

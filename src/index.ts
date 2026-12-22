@@ -48,7 +48,7 @@ async function main(): Promise<void> {
       }
 
       if (list) {
-        let platform;
+        let platform: ReturnType<typeof getSupportedPlatform>;
         try {
           platform = getSupportedPlatform();
         } catch (e) {
@@ -71,7 +71,7 @@ async function main(): Promise<void> {
       }
 
       if (gui) {
-        let platform;
+        let platform: ReturnType<typeof getSupportedPlatform>;
         try {
           platform = getSupportedPlatform();
         } catch (e) {
@@ -104,7 +104,7 @@ async function main(): Promise<void> {
         return;
       }
 
-      let platform;
+      let platform: ReturnType<typeof getSupportedPlatform>;
       try {
         platform = getSupportedPlatform();
       } catch (e) {
