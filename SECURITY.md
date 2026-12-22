@@ -32,7 +32,8 @@ Worth knowing before you report, and before you install:
 - **Distribution.** The npm package is published from a tagged GitHub Actions
   run with [provenance](https://docs.npmjs.com/generating-provenance-statements)
   from 0.4.6 on, so the registry records the commit and workflow that built the
-  tarball. The Homebrew formula lives in a personal tap and installs that same
+  tarball. From 0.5.0 it uses npm trusted publishing, so no long-lived npm token
+  exists. The Homebrew formula lives in a personal tap and installs that same
   release tarball, pinned by checksum.
 - The published tarball ships `dist/index.js`, the README and the license — no
   source maps and no `package.json` scripts.
