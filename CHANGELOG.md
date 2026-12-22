@@ -4,6 +4,13 @@ All notable changes to portkill are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0](https://github.com/burakboduroglu/portkill/compare/v0.4.6...v0.5.0) (2026-12-22)
+
+
+### Features
+
+* **brand:** redraw the mark as part of the shared icon family ([3d54eb2](https://github.com/burakboduroglu/portkill/commit/3d54eb23b8cd3240e21c778bab894bd6699ee530))
+
 ## [Unreleased]
 
 ## [0.4.6] - 2026-09-02
