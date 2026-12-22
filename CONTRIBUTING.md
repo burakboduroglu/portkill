@@ -68,7 +68,7 @@ Use the imperative mood, keep the subject under ~72 characters, and put the reas
 
 Branch from `main`, keep the change focused, and fill in the template. Say what changed, why, and how you verified it.
 
-Update [`docs/cli-reference.md`](docs/cli-reference.md) when flags, exit codes or the GUI API change, and add a `CHANGELOG.md` entry under `Unreleased` for anything a user would notice. Keep CLI flags and exit codes backward compatible unless breaking them is the point of the change.
+Update [`docs/cli-reference.md`](docs/cli-reference.md) when flags, exit codes or the GUI API change. Do not edit `CHANGELOG.md` or the version by hand: release-please writes both from the commit messages, and merging its release pull request publishes the release ([RELEASE.md](RELEASE.md)). Keep CLI flags and exit codes backward compatible unless breaking them is the point of the change.
 
 Do not commit secrets, tokens, or machine-specific paths.
 
