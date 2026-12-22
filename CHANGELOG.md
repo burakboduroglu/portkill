@@ -11,8 +11,6 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 * **brand:** redraw the mark as part of the shared icon family ([3d54eb2](https://github.com/burakboduroglu/portkill/commit/3d54eb23b8cd3240e21c778bab894bd6699ee530))
 
-## [Unreleased]
-
 ## [0.4.6] - 2026-09-02
 
 ### Fixed
@@ -146,7 +144,6 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and PID, and stop it — with `--dry-run` to preview and `--force` to skip the
   confirmation.
 
-[Unreleased]: https://github.com/burakboduroglu/portkill/compare/v0.4.6...HEAD
 [0.4.6]: https://github.com/burakboduroglu/portkill/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/burakboduroglu/portkill/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/burakboduroglu/portkill/compare/v0.4.3...v0.4.4
