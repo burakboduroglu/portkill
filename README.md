@@ -144,11 +144,7 @@ It has **no authentication**. It is bound to loopback, but while it runs, anythi
 ### Walkthrough
 
 <div align="center">
-  <a href="https://www.youtube.com/watch?v=_-Z6zwiEHmg" title="portkill --gui — watch on YouTube">
-    <img src="https://img.youtube.com/vi/_-Z6zwiEHmg/hqdefault.jpg" alt="portkill --gui demo — click to watch on YouTube" width="560">
-  </a>
-  <br>
-  <b><a href="https://www.youtube.com/watch?v=_-Z6zwiEHmg">Open on YouTube</a></b>
+  <img src="https://raw.githubusercontent.com/burakboduroglu/portkill/main/assets/gui-demo.gif" alt="portkill --gui listing listeners, previewing port 3000 with dry-run, then stopping it after a browser confirmation" width="760">
 </div>
 
 ## How it works
